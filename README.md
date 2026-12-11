@@ -90,3 +90,41 @@ See [Contributing](CONTRIBUTING.md) to help, or to add a Linux system.
 
 [MIT](LICENSE). Instrument Sans is under the SIL Open Font License. Linux logos belong to their projects
 and are listed in [SOURCES.md](assets/logos/SOURCES.md). hop isn't affiliated with any of them.
+
+
+## Batch Processing
+
+For large data operations, use Spring Batch.
+
+### Example: Daily cleanup
+```java
+@Configuration
+public class CleanupJobConfig {
+    @Bean
+    public Job cleanupJob(JobBuilderFactory jbf, Step deleteOldStep) {
+        return jbf.get("daily-cleanup")
+            .start(deleteOldStep)
+            .build();
+    }
+
+    @Bean
+    public Step deleteOldStep(StepBuilderFactory sbf,
+                              ItemReader<Item> reader,
+                              ItemWriter<Item> writer) {
+        return sbf.get("delete-old")
+            .<Item, Item>chunk(100)
+            .reader(reader)
+            .writer(writer)
+            .build();
+    }
+}
+```
+
+### Trigger manually
+```java
+jobLauncher.run(cleanupJob, new JobParametersBuilder()
+    .addLong("timestamp", System.currentTimeMillis()).toJobParameters());
+```
+
+### Monitor
+`/actuator/batch-jobs` — job status, step progress, item counts.
