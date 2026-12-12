@@ -156,3 +156,11 @@ A: Absolutely. hop uses Spring Data JPA — any Hibernate-supported DB works.
 
 **Q: Where do I ask more questions?**
 A: Open a GitHub Issue or join our [Discord](https://discord.gg/hop).
+
+
+## 🚧 Pre-release Notice
+This is a 0.x unstable release.
+Public APIs can break without prior notice.
+Do not run this on production critical workloads.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
